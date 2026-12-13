@@ -1,9 +1,12 @@
 import { defineConfig } from "drizzle-kit";
 
+// The database URL is read from the untracked .env.local, never written here (Node 20.12+).
+process.loadEnvFile(".env.local");
+
 export default defineConfig({
   dialect: "postgresql",
   schema: "./configs/schema.js",
   dbCredentials:{
-    url: "postgresql://neondb_owner:jlIwvu6fU2GX@ep-shrill-voice-a5o44jw3.us-east-2.aws.neon.tech/neondb?sslmode=require",
+    url: process.env.VITE_DRIZZLE_DATABASE_URL,
   }
 });
